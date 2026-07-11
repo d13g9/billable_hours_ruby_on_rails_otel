@@ -1,0 +1,29 @@
+<h1>List BillableHour</h1>
+
+ 
+<table class="table-auto m-15">
+  <thead>
+    <tr>
+      <th>Client Name</th>
+      <th>Consultant Name</th>
+       <th>Start</th>
+       <th>End</th>
+       <th>Total Hours</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% @billable_hours.each do |billableHours| %>
+    <tr>
+      <td><%=  billableHours.client.name %></td>
+       <td><%= billableHours.consultant.name %></td>
+       <td><%= billableHours.start %></td>
+       <td><%= billableHours.ends %></td>
+       <td><%= number_with_precision(billableHours.duration_in_hours, precision: 2) %> hrs</td>
+      <td><a href="/billablehours/<%=billableHours.id %>/edit">📝</td>
+      <td><%= link_to "📑", clone_billable_hour_path(billableHours) %></td>
+      <td><%= button_to "🗑️",billable_hour_path(billableHours),method: :delete %></td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>
+

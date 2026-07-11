@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+    th, td {
+        /* Top/Bottom padding: 12px | Left/Right padding: 24px */
+        padding: 12px 24px; 
+        text-align: left; /* Optional: keeps your text neatly aligned left */
+      }
+    </style>
+  </head>
+
+  <body>
+
+  <div class="flex min-h-screen bg-gray-100">
+
+  <!-- Sidebar Component -->
+  <aside class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-gray-200 bg-white px-5 py-8 transition-transform duration-300 ease-in-out md:static md:translate-x-0">
+    
+    <!-- Branding / Logo Header -->
+    <div class="flex items-center gap-x-3 px-2">
+      <span class="h-8 w-8 rounded-lg bg-indigo-600"></span>
+      <span class="text-xl font-bold text-gray-800">Acme Corp</span>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <nav class="mt-8 flex flex-1 flex-col gap-y-1">
+      <a href="/clients" class="flex items-center gap-x-3 rounded-lg  px-4 py-2.5 text-sm font-medium text-indigo-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        <span>List Clients</span>
+      </a>
+
+      <a href="/clients/new" class="flex items-center gap-x-3 rounded-lg  px-4 py-2.5 text-sm font-medium text-indigo-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+         <span>Add Clients</span>
+      </a>
+
+      <a href="/consultants" class="flex items-center gap-x-3 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+        <span>List Consultant</span>
+      </a>
+
+      <a href="/consultants/new" class="flex items-center gap-x-3 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+        <span>Add Consultant</span>
+      </a>
+
+       <a href="/billable_hours" class="flex items-center gap-x-3 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+        <span>List Billable Hour</span>
+      </a>
+      <a href="/billable_hours/new" class="flex items-center gap-x-3 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+        <span>Add Billable Hour</span>
+      </a>   
+    </nav>
+
+    <!-- Footer / User Profile Area -->
+    <div class="mt-auto border-t border-gray-100 pt-4">
+      <div class="flex items-center gap-x-3 px-2">
+        <img src="https://unsplash.com" alt="Avatar" class="h-9 w-9 rounded-full object-cover">
+        <div class="flex flex-col">
+          <span class="text-sm font-semibold text-gray-700">Tom Cook</span>
+          <span class="text-xs text-gray-500">tom@example.com</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area Area -->
+  <main class="flex-1 p-8">
+    <h1 class="text-2xl font-semibold text-gray-900">Main Content</h1>
+    <p class="mt-4 text-gray-600"> <%= yield %></p>
+  </main>
+
+</div>
+   
+  </body>
+</html>

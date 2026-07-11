@@ -1,0 +1,19 @@
+<h1>Clients</h1>
+
+ 
+<table class="table-auto m-15">
+  <thead>
+    <tr>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% @clients.each do |client| %>
+    <tr>
+      <td><%= client.name %></td>
+      <td><a href="/clients/<%=client.id %>/edit">📝</td>
+      <td><%= button_to "🗑️", client_path(client), method: :delete, data: { turbo_confirm: "Are you sure?" }, style: "background: none; border: none; padding: 0; cursor: pointer;" %></td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>

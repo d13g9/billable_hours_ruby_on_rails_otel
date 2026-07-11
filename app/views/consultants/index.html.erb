@@ -1,0 +1,27 @@
+<h1>Consultant</h1>
+
+
+<%= 
+@consultant_check = Consultant.where(name: true)
+
+  if @consultant_check.exists? 
+    puts "The variable has data"
+  end
+
+  %>
+ 
+<table class="table-auto m-15">
+  <thead>
+    <tr>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% @consultants.each do |consultant| %>
+    <tr>
+      <td><%= consultant.name %></td>
+      <td><a href="/consultants/<%=consultant.id %>/edit">📝</td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>

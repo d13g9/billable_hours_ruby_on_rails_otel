@@ -1,0 +1,14 @@
+
+<%= form_with model: consultant, class: "px-4 mt-6" do |form| %>
+     <% if form.object.errors.any? %>
+        <p class="error"><%= form.object.errors.full_messages.first %></p>
+    <% end %>
+
+   <div class="space-y-4 max-w-sm mx-auto">
+      <div>
+            <%= form.label :name, class: "mb-2 text-slate-900 dark:text-slate-50 font-medium text-sm inline-block" %>
+            <%= form.text_field :name, class: "px-3 py-2.5 text-sm text-slate-900 dark:text-slate-50 rounded-md bg-white dark:bg-neutral-800 w-full outline-1 -outline-offset-1 outline-slate-300 dark:outline-neutral-700 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600"%>
+      </div>
+      <%= form.submit class: "!mt-2 py-2 px-3.5 text-sm rounded-md font-semibold cursor-pointer tracking-wide text-white border border-blue-600 bg-blue-600 hover:bg-blue-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" %>
+   </div>
+<% end %>

@@ -1,0 +1,26 @@
+
+<%= form_with model: billable_hour, class: "px-4 mt-6" do |form| %>
+     <% if form.object.errors.any? %>
+        <p class="error"><%= form.object.errors.full_messages.first %></p>
+    <% end %>
+
+   <div class="max-w-sm mx-auto">
+      <div>
+            <%= form.label :client_id, "Select Client" %><br>
+            <%= form.collection_select :client_id, @clients, :id, :name, { prompt: "Choose a Client..." } %>
+      </div>
+      <div>
+            <%= form.label :consultant_id, "Select Consultant" %><br>
+            <%= form.collection_select :consultant_id, @consultants, :id, :name, { prompt: "Choose a Consultant..." } %>
+      </div>
+      <div>
+        <%= form.label :start, "Start Time" %><br>
+        <%= form.datetime_field :start %>
+      </div>
+        <div>
+        <%= form.label :ends, "End Time" %><br>
+        <%= form.datetime_field :ends %>
+      </div>
+      <%= form.submit class: "!mt-2 py-2 px-3.5 text-sm rounded-md font-semibold cursor-pointer tracking-wide text-white border border-blue-600 bg-blue-600 hover:bg-blue-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" %>
+   </div>
+<% end %>
